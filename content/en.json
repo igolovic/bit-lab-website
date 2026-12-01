@@ -22,25 +22,25 @@
     "title": "Services",
     "items": [
       {
-        "title": "Business Software Development",
+        "title": "Custom Software Development",
         "description": "Development of business applications adapted to your company's requirements and workflows.",
-        "examples": ["Custom web applications", "Business process applications", "Application integrations", "APIs and data exchange between systems"]
+        "examples": ["Custom web applications", "Business process applications", "Business System Integration", "APIs and data exchange between systems"]
       },
       {
         "title": "Application Maintenance and Improvement",
         "description": "Maintenance, improvement, and modernization of existing business applications.",
-        "examples": ["Bug fixing", "New functionality", "Application improvements", "Maintenance of older systems", "Integration of existing applications"]
+        "examples": ["Bug fixing", "New functionality", "Adding New Features", "Maintenance of older systems", "Integration of existing applications"]
       },
       {
-        "title": "AI Chatbots and Business Assistants",
+        "title": "AI Assistants for Business",
         "description": "Practical AI assistants that help businesses access information and documentation more easily.",
-        "examples": ["Assistants based on PDF documents", "Product documentation search", "Technical documentation", "Internal company information", "Frequently asked questions"]
+        "examples": ["AI assistants that answer questions based on business documentation", "Product documentation search", "Technical documentation", "Internal company information", "Frequently asked questions"]
       }
     ]
   },
   "about": {
-    "title": "Why BIT-LAB?",
-    "introduction": "We focus on real business challenges and adapt solutions to customer requirements.",
+    "title": "Why Work with BIT-LAB?",
+    "introduction": "BIT-LAB builds on more than 15 years of experience in developing and maintaining business applications. We understand how important it is for software to reliably support everyday business processes, connect different systems, and adapt to changing business needs. That's why we develop practical software solutions focused on the real needs and challenges of our clients.",
     "values": [
       "Practical solutions without unnecessary complexity.",
       "Experience with business applications and an understanding of business processes.",
@@ -64,7 +64,7 @@
     "inputLabel": "Your message",
     "inputPlaceholder": "Type a message",
     "send": "Send",
-    "loading": "Waiting for a response…",
+    "loading": "Processing your message…",
     "emptyMessage": "Type a message before sending.",
     "unavailable": "The assistant demonstration is not available yet.",
     "backendError": "The assistant is currently unavailable. Please try again later.",

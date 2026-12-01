@@ -22,25 +22,25 @@
     "title": "Usluge",
     "items": [
       {
-        "title": "Razvoj poslovnog softvera",
+        "title": "Razvoj softverskih rješenja",
         "description": "Razvoj poslovnih aplikacija prilagođenih potrebama i radnim procesima vaše tvrtke.",
-        "examples": ["Prilagođene web-aplikacije", "Aplikacije za poslovne procese", "Integracije aplikacija", "API-ji i razmjena podataka između sustava"]
+        "examples": ["Prilagođene web-aplikacije", "Aplikacije za poslovne procese", "Povezivanje poslovnih sustava", "API-ji i razmjena podataka između sustava"]
       },
       {
         "title": "Održavanje i unapređenje aplikacija",
         "description": "Održavanje, unapređenje i modernizacija postojećih poslovnih aplikacija.",
-        "examples": ["Ispravci grešaka", "Nove funkcionalnosti", "Unapređenja aplikacija", "Održavanje starijih sustava", "Integracija postojećih aplikacija"]
+        "examples": ["Ispravci grešaka", "Nove funkcionalnosti", "Dodavanje novih funkcionalnosti", "Održavanje starijih sustava", "Integracija postojećih aplikacija"]
       },
       {
-        "title": "AI chatbotovi i poslovni asistenti",
+        "title": "AI asistenti za poslovanje",
         "description": "Praktični AI asistenti koji tvrtkama olakšavaju pristup informacijama i dokumentaciji.",
-        "examples": ["Asistenti koji koriste PDF dokumente", "Pretraživanje dokumentacije proizvoda", "Tehnička dokumentacija", "Interni podaci tvrtke", "Često postavljana pitanja"]
+        "examples": ["AI asistenti koji odgovaraju na temelju poslovne dokumentacije", "Pretraživanje dokumentacije proizvoda", "Tehnička dokumentacija", "Interni podaci tvrtke", "Često postavljana pitanja"]
       }
     ]
   },
   "about": {
-    "title": "Zašto BIT-LAB?",
-    "introduction": "Pristupamo stvarnim poslovnim izazovima i prilagođavamo rješenja zahtjevima klijenta.",
+    "title": "Zašto surađivati s BIT-LAB-om?",
+    "introduction": "BIT-LAB se temelji na više od 15 godina iskustva u razvoju i održavanju poslovnih aplikacija. Razumijemo koliko je važno da softver pouzdano podržava svakodnevne poslovne procese, povezuje različite sustave i prilagođava se promjenama u poslovanju. Zato razvijamo praktična softverska rješenja usmjerena na stvarne potrebe i izazove naših klijenata.",
     "values": [
       "Praktična rješenja bez nepotrebne složenosti.",
       "Iskustvo s poslovnim aplikacijama i razumijevanje poslovnih procesa.",
@@ -64,7 +64,7 @@
     "inputLabel": "Vaša poruka",
     "inputPlaceholder": "Upišite poruku",
     "send": "Pošalji",
-    "loading": "Čekamo odgovor…",
+    "loading": "Obrada poruke…",
     "emptyMessage": "Upišite poruku prije slanja.",
     "unavailable": "Demonstracija asistenta trenutačno nije dostupna.",
     "backendError": "Asistent trenutačno nije dostupan. Pokušajte ponovno kasnije.",
