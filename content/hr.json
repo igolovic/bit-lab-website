@@ -1,0 +1,87 @@
+{
+  "accessibility": { "skipLink": "Preskoči na sadržaj" },
+  "navigation": {
+    "label": "Glavna navigacija",
+    "footerLabel": "Navigacija u podnožju",
+    "menu": "Izbornik",
+    "home": "Početna",
+    "services": "Usluge",
+    "about": "O nama",
+    "process": "Kako radimo",
+    "assistant": "AI asistent",
+    "contact": "Kontakt"
+  },
+  "language": { "label": "Jezik" },
+  "hero": {
+    "title": "Softverska rješenja koja pojednostavljuju vaše poslovanje.",
+    "description": "Pomažemo tvrtkama unaprijediti postojeće aplikacije, povezati poslovne sustave i pronaći praktična rješenja za svakodnevne izazove.",
+    "primaryAction": "Razgovarajmo o vašem projektu",
+    "secondaryAction": "Isprobajte AI asistenta"
+  },
+  "services": {
+    "title": "Usluge",
+    "items": [
+      {
+        "title": "Razvoj poslovnog softvera",
+        "description": "Razvoj poslovnih aplikacija prilagođenih potrebama i radnim procesima vaše tvrtke.",
+        "examples": ["Prilagođene web-aplikacije", "Aplikacije za poslovne procese", "Integracije aplikacija", "API-ji i razmjena podataka između sustava"]
+      },
+      {
+        "title": "Održavanje i unapređenje aplikacija",
+        "description": "Održavanje, unapređenje i modernizacija postojećih poslovnih aplikacija.",
+        "examples": ["Ispravci grešaka", "Nove funkcionalnosti", "Unapređenja aplikacija", "Održavanje starijih sustava", "Integracija postojećih aplikacija"]
+      },
+      {
+        "title": "AI chatbotovi i poslovni asistenti",
+        "description": "Praktični AI asistenti koji tvrtkama olakšavaju pristup informacijama i dokumentaciji.",
+        "examples": ["Asistenti koji koriste PDF dokumente", "Pretraživanje dokumentacije proizvoda", "Tehnička dokumentacija", "Interni podaci tvrtke", "Često postavljana pitanja"]
+      }
+    ]
+  },
+  "about": {
+    "title": "Zašto BIT-LAB?",
+    "introduction": "Pristupamo stvarnim poslovnim izazovima i prilagođavamo rješenja zahtjevima klijenta.",
+    "values": [
+      "Praktična rješenja bez nepotrebne složenosti.",
+      "Iskustvo s poslovnim aplikacijama i razumijevanje poslovnih procesa.",
+      "Postupan razvoj uz izravnu i razumljivu komunikaciju.",
+      "Rješenja prilagođena zahtjevima klijenta."
+    ]
+  },
+  "process": {
+    "title": "Kako radimo",
+    "steps": [
+      { "title": "Razumijemo problem", "description": "Razgovaramo o izazovu i kontekstu poslovanja." },
+      { "title": "Definiramo moguće rješenje", "description": "Razmatramo pristup koji odgovara vašim potrebama." },
+      { "title": "Dogovaramo opseg i sljedeće korake", "description": "Usklađujemo što treba napraviti i kako nastaviti." },
+      { "title": "Razvijamo i unapređujemo rješenje", "description": "Gradimo rješenje i poboljšavamo ga prema dogovoru." }
+    ]
+  },
+  "chatbot": {
+    "conversationLabel": "Razgovor",
+    "title": "Demonstracija AI asistenta",
+    "description": "Ovo je sučelje za demonstraciju budućeg asistenta. U ovoj verziji nije povezano s AI uslugom.",
+    "inputLabel": "Vaša poruka",
+    "inputPlaceholder": "Upišite poruku",
+    "send": "Pošalji",
+    "loading": "Čekamo odgovor…",
+    "emptyMessage": "Upišite poruku prije slanja.",
+    "unavailable": "Demonstracija asistenta trenutačno nije dostupna.",
+    "backendError": "Asistent trenutačno nije dostupan. Pokušajte ponovno kasnije.",
+    "userLabel": "Vi",
+    "assistantLabel": "Asistent"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Imate ideju ili problem koji treba riješiti? Javite nam se i razgovarajmo o mogućem rješenju.",
+    "button": "Pošaljite e-poštu BIT-LAB-u",
+    "unavailable": "Adresa e-pošte još nije konfigurirana."
+  },
+  "footer": {
+    "description": "Softverska rješenja za poslovne izazove."
+  },
+  "errors": {
+    "languageUnavailable": "Odabrani jezik nije dostupan. Prikazujemo hrvatski sadržaj.",
+    "contentUnavailable": "Sadržaj se trenutačno ne može učitati. Osvježite stranicu ili pokušajte ponovno kasnije."
+  }
+}

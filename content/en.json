@@ -1,0 +1,87 @@
+{
+  "accessibility": { "skipLink": "Skip to content" },
+  "navigation": {
+    "label": "Main navigation",
+    "footerLabel": "Footer navigation",
+    "menu": "Menu",
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "process": "How we work",
+    "assistant": "AI assistant",
+    "contact": "Contact"
+  },
+  "language": { "label": "Language" },
+  "hero": {
+    "title": "Software solutions that simplify your business.",
+    "description": "We help businesses improve existing applications, connect business systems, and find practical solutions to everyday challenges.",
+    "primaryAction": "Let's discuss your project",
+    "secondaryAction": "Try our AI assistant"
+  },
+  "services": {
+    "title": "Services",
+    "items": [
+      {
+        "title": "Business Software Development",
+        "description": "Development of business applications adapted to your company's requirements and workflows.",
+        "examples": ["Custom web applications", "Business process applications", "Application integrations", "APIs and data exchange between systems"]
+      },
+      {
+        "title": "Application Maintenance and Improvement",
+        "description": "Maintenance, improvement, and modernization of existing business applications.",
+        "examples": ["Bug fixing", "New functionality", "Application improvements", "Maintenance of older systems", "Integration of existing applications"]
+      },
+      {
+        "title": "AI Chatbots and Business Assistants",
+        "description": "Practical AI assistants that help businesses access information and documentation more easily.",
+        "examples": ["Assistants based on PDF documents", "Product documentation search", "Technical documentation", "Internal company information", "Frequently asked questions"]
+      }
+    ]
+  },
+  "about": {
+    "title": "Why BIT-LAB?",
+    "introduction": "We focus on real business challenges and adapt solutions to customer requirements.",
+    "values": [
+      "Practical solutions without unnecessary complexity.",
+      "Experience with business applications and an understanding of business processes.",
+      "Incremental development with direct, clear communication.",
+      "Solutions adapted to customer requirements."
+    ]
+  },
+  "process": {
+    "title": "How we work",
+    "steps": [
+      { "title": "Understand the problem", "description": "Discuss the challenge and business context." },
+      { "title": "Define a possible solution", "description": "Consider an approach that fits your needs." },
+      { "title": "Agree on scope and next steps", "description": "Align on what needs to be done and how to proceed." },
+      { "title": "Develop and improve the solution", "description": "Build the solution and improve it as agreed." }
+    ]
+  },
+  "chatbot": {
+    "conversationLabel": "Conversation",
+    "title": "AI assistant demonstration",
+    "description": "This is an interface for a future assistant demonstration. It is not connected to an AI service in this version.",
+    "inputLabel": "Your message",
+    "inputPlaceholder": "Type a message",
+    "send": "Send",
+    "loading": "Waiting for a response…",
+    "emptyMessage": "Type a message before sending.",
+    "unavailable": "The assistant demonstration is not available yet.",
+    "backendError": "The assistant is currently unavailable. Please try again later.",
+    "userLabel": "You",
+    "assistantLabel": "Assistant"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Have an idea or a problem that needs solving? Get in touch and let's discuss a possible solution.",
+    "button": "Email BIT-LAB",
+    "unavailable": "The email address has not been configured yet."
+  },
+  "footer": {
+    "description": "Software solutions for business challenges."
+  },
+  "errors": {
+    "languageUnavailable": "The selected language is unavailable. Showing Croatian content.",
+    "contentUnavailable": "The content could not be loaded. Refresh the page or try again later."
+  }
+}
