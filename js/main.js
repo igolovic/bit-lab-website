@@ -84,9 +84,6 @@
     configureContact();
     document.getElementById("current-year").textContent = String(new Date().getFullYear());
 
-    document.querySelectorAll("[data-language]").forEach((button) => {
-      button.addEventListener("click", () => window.BITLAB_LANGUAGE.setLanguage(button.dataset.language));
-    });
     await window.BITLAB_LANGUAGE.initialize();
   });
 })();

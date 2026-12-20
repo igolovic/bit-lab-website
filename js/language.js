@@ -7,12 +7,21 @@
     return path.split(".").reduce((value, part) => value && value[part], object);
   }
 
+  function getSiteRootUrl() {
+    return new URL(document.documentElement.dataset.siteRoot || "./", window.location.href);
+  }
+
+  function getSiteUrl(path) {
+    return new URL(path, getSiteRootUrl()).href;
+  }
+
   function getThemeImageSource(source) {
     if (typeof source === "string") return source;
     if (!source || typeof source !== "object") return "";
 
     const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    return source[theme] || source.light || "";
+    const path = source[theme] || source.light || "";
+    return path ? getSiteUrl(path) : "";
   }
 
   function updateIllustrationSources(data) {
@@ -22,10 +31,17 @@
     });
   }
 
+  function updateHreflangLinks() {
+    document.querySelectorAll("link[data-site-hreflang]").forEach((link) => {
+      const path = link.dataset.siteHreflang === "en" ? "en/" : "./";
+      link.href = getSiteUrl(path);
+    });
+  }
+
   async function loadTranslations(language) {
     if (translations[language]) return translations[language];
 
-    const response = await fetch(`content/${language}.json`);
+    const response = await fetch(getSiteUrl(`content/${language}.json`));
     if (!response.ok) throw new Error("Translation file could not be loaded.");
     const data = await response.json();
     if (!data || typeof data !== "object") throw new Error("Translation file is invalid.");
@@ -112,8 +128,9 @@
     renderProcess(data.process.steps);
     currentLanguage = language;
 
-    document.querySelectorAll("[data-language]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    document.querySelectorAll("[data-language]").forEach((link) => {
+      if (link.dataset.language === language) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { language, data } }));
   }
@@ -129,7 +146,6 @@
       const data = await loadTranslations(language);
       applyTranslations(language, data);
       if (status) status.textContent = "";
-      try { localStorage.setItem("bitlab-language", language); } catch { /* Storage may be disabled. */ }
       return true;
     } catch {
       if (language !== "hr" && translations.hr) {
@@ -144,14 +160,9 @@
 
   window.BITLAB_LANGUAGE = {
     initialize: async function () {
-      let savedLanguage = "hr";
-      try {
-        const preference = localStorage.getItem("bitlab-language");
-        if (supportedLanguages.includes(preference)) savedLanguage = preference;
-      } catch { /* Croatian remains the default if storage is unavailable. */ }
-
-      if (savedLanguage !== "hr" && !(await setLanguage(savedLanguage))) await setLanguage("hr");
-      else if (savedLanguage === "hr") await setLanguage("hr");
+      updateHreflangLinks();
+      const pageLanguage = document.documentElement.lang;
+      await setLanguage(supportedLanguages.includes(pageLanguage) ? pageLanguage : "hr");
     },
     setLanguage,
     refreshThemeImages: function () {
