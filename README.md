@@ -45,7 +45,7 @@ The site has two static HTML page shells with the same sections and IDs:
 - Header and footer use the same section links in this order: Home, Services, About, How we work, AI assistant, Contact. Labels come from the matching JSON file.
 - HR and EN are direct links between the two pages. Language comes from the page URL and HTML `lang`; switching pages loads the corresponding JSON. There is no saved language preference and language switching is a page navigation.
 - The theme preference is independent of language and is saved in `localStorage` under `bitlab-theme`.
-- On mobile, the header menu button is revealed only after JavaScript has attached its handlers. If JavaScript does not initialize, the navigation links remain visible and the button remains hidden. When active, the menu supports keyboard use, closes after a link is selected, and Escape closes it and restores focus.
+- The mobile header keeps the navigation links visible in a vertical list. They are ordinary keyboard-accessible links; there is no menu toggle button or collapsible mobile navigation.
 
 ## Visual system, themes, and responsive design
 
@@ -183,7 +183,7 @@ python -m json.tool content/hr.json
 python -m json.tool content/en.json
 ```
 
-Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, the mobile menu and Escape behavior, contact's unconfigured state, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
+Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, mobile navigation visibility and keyboard access, contact's unconfigured state, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
 
 Use semantic headings, `nav`, `address`, labelled form controls, descriptive image alt text, visible focus, and native links/buttons. The mobile menu's state is exposed through `aria-expanded` and `aria-controls`.
 

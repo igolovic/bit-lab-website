@@ -34,36 +34,6 @@
     toggle.hidden = false;
   }
 
-  function initializeNavigation() {
-    const toggle = document.getElementById("navigation-toggle");
-    const navigation = document.getElementById("primary-navigation");
-    if (!toggle || !navigation) return;
-
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!isOpen));
-      navigation.classList.toggle("is-open", !isOpen);
-    });
-
-    navigation.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        toggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        toggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-        toggle.focus();
-      }
-    });
-
-    document.documentElement.classList.add("navigation-ready");
-    toggle.hidden = false;
-  }
-
   function configureContact() {
     const email = window.BITLAB_CONFIG?.contactEmail?.trim() || "";
     const link = document.getElementById("contact-email");
@@ -82,7 +52,6 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     initializeTheme();
-    initializeNavigation();
     window.BITLAB_CHATBOT.initialize();
     configureContact();
     document.getElementById("current-year").textContent = String(new Date().getFullYear());
