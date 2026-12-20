@@ -231,9 +231,10 @@ summary:focus-visible {
 @media (max-width: 52rem) {
   .site-header { flex-wrap: wrap; }
   .site-header nav { order: 4; width: 100%; margin-left: 0; }
-  .navigation-toggle { display: inline-flex; min-height: 2.75rem; }
-  .navigation-list { display: none; flex-direction: column; gap: 0; padding-block: var(--space-small); }
-  .navigation-list.is-open { display: flex; }
+  .navigation-ready .navigation-toggle { display: inline-flex; min-height: 2.75rem; }
+  .navigation-list { flex-direction: column; gap: 0; padding-block: var(--space-small); }
+  .navigation-ready .navigation-list:not(.is-open) { display: none; }
+  .navigation-ready .navigation-list.is-open { display: flex; }
   .navigation-list a { display: block; padding: 0.6rem 0; }
   .card-grid { grid-template-columns: 1fr; }
 }
@@ -352,6 +353,10 @@ html { scroll-padding-top: 6rem; }
 .chat-error { color: var(--color-error); }
 .site-footer { background: var(--color-page); border-top-color: var(--color-border); }
 .footer-content .site-name { color: var(--color-heading); }
+.business-information { max-width: 22rem; }
+.business-information h2 { margin: 0 0 0.4rem; color: var(--color-heading); font-size: 1rem; }
+.business-information p { margin-bottom: 0.35rem; color: var(--color-text); font-weight: 600; }
+.business-information address { color: var(--color-muted); font-style: normal; }
 
 @media (max-width: 52rem) {
   .hero { min-height: 0; }

@@ -53,12 +53,15 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         toggle.setAttribute("aria-expanded", "false");
         navigation.classList.remove("is-open");
         toggle.focus();
       }
     });
+
+    document.documentElement.classList.add("navigation-ready");
+    toggle.hidden = false;
   }
 
   function configureContact() {

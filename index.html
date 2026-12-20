@@ -32,7 +32,7 @@
         <img class="site-mascot" src="images/cat.jpeg" data-theme-light-src="images/cat.jpeg" data-theme-dark-src="images/cat-dark.png" alt="" width="48" height="48">
         <span class="site-name">BIT-LAB</span>
       </a>
-      <button class="navigation-toggle" id="navigation-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n="navigation.menu">Menu</button>
+      <button class="navigation-toggle" id="navigation-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n="navigation.menu" hidden>Menu</button>
       <nav aria-label="Main navigation" data-i18n-aria-label="navigation.label">
         <ul class="navigation-list" id="primary-navigation">
           <li><a href="#home" data-i18n="navigation.home">Home</a></li>
@@ -128,11 +128,22 @@
           <p class="site-name">BIT-LAB</p>
           <p data-i18n="footer.description"></p>
         </div>
+        <section class="business-information" aria-labelledby="business-information-title">
+          <h2 id="business-information-title" data-i18n="footer.businessInformation.title">Podaci o obrtu</h2>
+          <p data-i18n="footer.businessInformation.businessName">BIT-LAB, obrt za računalno programiranje</p>
+          <address>
+            <span data-i18n="footer.businessInformation.street">Ulica Vlade Gotovca 28</span><br>
+            <span data-i18n="footer.businessInformation.postalAddress">42209 Sračinec</span><br>
+            <span data-i18n="footer.businessInformation.country">Croatia</span>
+          </address>
+        </section>
         <nav aria-label="Footer navigation" data-i18n-aria-label="navigation.footerLabel">
           <ul class="footer-navigation">
+            <li><a href="#home" data-i18n="navigation.home">Home</a></li>
             <li><a href="#services" data-i18n="navigation.services">Services</a></li>
             <li><a href="#about" data-i18n="navigation.about">About</a></li>
             <li><a href="#process" data-i18n="navigation.process">How we work</a></li>
+            <li><a href="#ai-assistant" data-i18n="navigation.assistant">AI assistant</a></li>
             <li><a href="#contact" data-i18n="navigation.contact">Contact</a></li>
           </ul>
         </nav>

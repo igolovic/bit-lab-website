@@ -1,66 +1,224 @@
 # BIT-LAB Website
 
-A bilingual static website for BIT-LAB. It uses HTML, CSS, vanilla JavaScript, and JSON. The Croatian and English versions have separate URLs and use the same styles, scripts, and image assets. Both pages support light and dark themes. There is no build step, frontend framework, external font service, or analytics dependency.
+This README is the single authoritative project specification and beginner development handbook. It describes the website as it exists now, separates verified facts from future work, and replaces the outdated `PROJECT_SPECIFICATION.md`.
 
-## Project structure
+## Project goal and business identity
 
-- `index.html` — Croatian homepage at `/`, with Croatian page metadata and the shared page structure.
-- `en/index.html` — English homepage at `/en/`, using the same page structure and shared assets.
-- `content/hr.json` and `content/en.json` — Croatian and English text, SEO title/description, and language-specific image paths.
-- `css/styles.css` — responsive light and dark themes, typography, and central CSS variables.
-- `js/main.js` — page startup, navigation, theme selection, contact link, and copyright year.
-- `js/language.js` — loads the JSON file for the current page language, updates page text and metadata, selects the matching hero image, and resolves site-root asset paths.
-- `js/chatbot.js` — chat input, message display, validation, waiting state, and future backend request.
-- `js/config.js` — public settings for the contact email and future chatbot backend URL.
-- `images/` — cat and Croatian/English bottle illustrations for both themes, plus favicon files.
-- `robots.txt` — allows search crawlers to access the site. No sitemap URL is listed until the production URL is known.
-- `PROJECT_SPECIFICATION.md` — approved functional requirements.
+BIT-LAB is a Croatian software development business focused on practical software solutions for business needs. The intended audience is owners and decision-makers in small and medium-sized businesses. The current website explains the services, approach, and experience and provides an inquiry path when an approved business email is configured.
 
-## Run the website locally
+**Official business information**
 
-JSON files are loaded with the browser Fetch API, so open the site through a local web server rather than opening `index.html` directly.
+- **Business name (English rendering):** BIT-LAB, a Croatian computer programming business. The Croatian page retains the official local wording.
+- **Address:** `Ulica Vlade Gotovca 28`, `42209 Sračinec`, `Croatia`
 
-1. Open PowerShell in this project folder.
-2. Run:
+BIT-LAB has operated since January 2023. The professional software development experience behind it dates back to 2009. The About content describes experience gained in projects and work environments involving named organizations. Those organizations must not be described as BIT-LAB customers unless that relationship is separately verified and approved; their approved names remain in the language content files.
+
+The site positions BIT-LAB around practical business applications, maintenance and improvement of existing software, connecting business systems, and AI assistants for business documentation. The website must not invent clients, testimonials, results, certifications, contact details, or guarantees about AI accuracy.
+
+## Approved services and content
+
+Croatian is the primary language and English is also published. The two JSON files keep equivalent keys and page structure, with language-specific wording and illustrations. Keep translations accurate and consistent; preserve official business names, organization names, addresses, and technical meaning. Do not add claims or business facts that have not been approved.
+
+| Approved service | Approved English description |
+| --- | --- |
+| **Custom Software Development** | Development of business applications adapted to your company's requirements and workflows. |
+| **Application Maintenance and Improvement** | Maintenance, improvement, and modernization of existing business applications. |
+| **AI Assistants for Business** | Practical AI assistants that help businesses access information and documentation more easily. |
+
+The current examples include custom web applications, business process applications, system integration, APIs and data exchange, bug fixes, new features, older-system maintenance, product and technical documentation, internal company information, and frequently asked questions. The PDF/document assistant wording describes the intended service; it does not mean that a live AI service is currently available on this website.
+
+## Page structure and navigation
+
+The site has two static HTML page shells with the same sections and IDs:
+
+1. Header and navigation
+2. Hero (`#home`)
+3. Services (`#services`)
+4. About (`#about`)
+5. How we work (`#process`)
+6. AI assistant demonstration (`#ai-assistant`)
+7. Contact (`#contact`)
+8. Footer with business information and copyright year
+
+- Croatian homepage: `/` in `index.html`.
+- English homepage: `/en/` in `en/index.html`.
+- Header and footer use the same section links in this order: Home, Services, About, How we work, AI assistant, Contact. Labels come from the matching JSON file.
+- HR and EN are direct links between the two pages. Language comes from the page URL and HTML `lang`; switching pages loads the corresponding JSON. There is no saved language preference and language switching is a page navigation.
+- The theme preference is independent of language and is saved in `localStorage` under `bitlab-theme`.
+- On mobile, the header menu button is revealed only after JavaScript has attached its handlers. If JavaScript does not initialize, the navigation links remain visible and the button remains hidden. When active, the menu supports keyboard use, closes after a link is selected, and Escape closes it and restores focus.
+
+## Visual system, themes, and responsive design
+
+The current design uses a lavender and purple palette, rounded cards and buttons, subtle borders and shadows, and a system font stack. Color values are centralized in CSS custom properties in `css/styles.css`.
+
+| Token | Light theme | Dark theme |
+| --- | --- | --- |
+| `--color-page` | `#f8f7fb` | `#191522` |
+| `--color-surface` | `#f1ecf8` | `#252033` |
+| `--color-surface-raised` | `#ffffff` | `#2d273b` |
+| `--color-text` | `#302b3b` | `#c9c1d3` |
+| `--color-heading` | `#4B2E63` | `#eee5fa` |
+| `--color-muted` | `#625d6d` | `#b8afc4` |
+| `--color-border` | `#e2d8ef` | `#403650` |
+| `--color-accent` | `#7657a8` | `#a987df` |
+| `--color-accent-hover` | `#63468f` | `#bd9bf0` |
+| `--color-focus` | `#4B2E63` | `#d7c2f7` |
+
+Additional variables cover the header, hero gradients and glow, errors, shadows, spacing, content width, and the system font stack. The first visit follows `prefers-color-scheme`; a manual choice is saved and restored when local storage is available. The website uses no downloaded font files or external font service.
+
+The layout adapts through CSS breakpoints at `52rem`, `40rem`, and `30rem`. The hero and service/process layouts collapse for narrower screens, the mobile header uses the collapsible navigation, and chatbot controls and footer stack on small viewports. Reduced-motion preferences are respected. Keep text readable, buttons usable by touch, focus visible, and avoid horizontal overflow.
+
+## Image assets and graphic design handoff
+
+The current files in `images/` are:
+
+- `cat.jpeg` — light-theme header cat (JPEG).
+- `cat-dark.png` — dark-theme header cat (PNG).
+- `bottle-hr.jpeg` and `bottle-hr-dark.jpeg` — Croatian hero illustration in light and dark themes (JPEG).
+- `bottle-en.jpeg` and `bottle-en-dark.jpeg` — English hero illustration in light and dark themes (JPEG).
+- `favicon.svg`, `favicon-32.png`, and `apple-touch-icon.png` — site icons.
+
+The two bottle language variants are required because their embedded labels differ. Do not merge them into one image and do not change their language assignment. Light and dark assets are selected by the theme. The header cat is currently static; animated cat GIFs are future design work.
+
+### Graphic designer handoff
+
+Please prepare proposals for:
+
+- A light-theme animated cat GIF and a dark-theme animated cat GIF.
+- Transparent backgrounds where technically possible. GIF transparency is palette-based and does not provide partial alpha, so check the edges against both light and dark backgrounds.
+- No white halo, matte, unwanted background, or visible fringe in dark mode.
+- The same cat character, proportions, visual style, and comparable animation timing/poses in both themes.
+- Crisp output at the current header size (about 42 CSS pixels high). A source around twice the rendered height is a useful starting point; preserve the character's aspect ratio and optimize frame count, palette, and file size for desktop and mobile.
+- Keep Croatian and English bottle illustrations as separate assets because their labels are language-specific.
+
+Do not overwrite or replace any current asset until the proposal has been reviewed and approved. Deliver candidate files separately for review first. A consistent naming pattern for future approved replacements is `cat-light.gif`, `cat-dark.gif`, `bottle-hr-light.<format>`, `bottle-hr-dark.<format>`, `bottle-en-light.<format>`, and `bottle-en-dark.<format>`. Existing filenames remain unchanged until replacement approval.
+
+## Project structure and file responsibilities
+
+```text
+bit-lab-website/
+├── index.html
+├── en/
+│   └── index.html
+├── content/
+│   ├── hr.json
+│   └── en.json
+├── css/
+│   └── styles.css
+├── js/
+│   ├── main.js
+│   ├── language.js
+│   ├── chatbot.js
+│   └── config.js
+├── images/
+├── README.md
+├── .gitignore
+└── robots.txt
+```
+
+- `index.html` and `en/index.html` — separate Croatian and English page shells. Keep their IDs and section structure aligned. Both use the shared CSS, JavaScript, and image directory.
+- `content/hr.json` and `content/en.json` — translated labels, copy, service/process data, page title/description, and language-specific hero image paths. Keep keys equivalent.
+- `css/styles.css` — layout, responsive rules, typography, theme variables, focus styles, and visual design. It contains no website behavior.
+- `js/main.js` — initializes the theme, responsive navigation, contact state, and copyright year.
+- `js/language.js` — loads the JSON selected by the page's `lang`, applies text and metadata, renders repeated content, updates language-specific image sources, and resolves project-root paths.
+- `js/chatbot.js` — validates input, displays messages and loading/error states, and contains the future backend request interface.
+- `js/config.js` — public frontend settings. `contactEmail` and `chatbotBackendUrl` are currently empty.
+- `images/` — current illustrations and site icons; see the asset list above.
+- `.gitignore` — excludes common OS files, local environment files, logs, and generated dependency/build folders.
+- `robots.txt` — currently permits crawling. No sitemap is listed because production URLs are not configured.
+- `README.md` — the sole authoritative specification and development handbook.
+
+The project uses HTML5, CSS, vanilla JavaScript, and JSON. It has no frontend framework, package manager, build step, database, login, administration panel, contact form, analytics, or external runtime dependency. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. Do not add a vector database, retrieval system, or other excluded feature as part of the current frontend.
+
+## Local development
+
+JSON is loaded with `fetch`, so use a local HTTP server rather than opening an HTML file directly.
+
+1. Open PowerShell in the project directory.
+2. Start the server:
 
    ```powershell
    python -m http.server 8000
    ```
 
-3. Visit <http://localhost:8000/> for Croatian or <http://localhost:8000/en/> for English.
-4. Stop the server by pressing `Ctrl+C` in PowerShell.
+3. Open `http://localhost:8000/` for Croatian or `http://localhost:8000/en/` for English.
+4. Stop the server with `Ctrl+C`.
 
-If the `python` command is not recognized, install Python or use another local static HTTP server.
+Python is only needed for this local static server; it is not part of the website runtime. No dependency installation is required.
 
-## Change the website text
+## Hosting and future custom domain
 
-Edit `content/hr.json` for Croatian or `content/en.json` for English. Keep the same property names and structure in both files; only the text values should differ. Each URL loads its matching JSON file. The HR and EN links navigate directly to `/` and `/en/`, so the address and page language stay in sync. Theme preference is shared between the two pages through local storage; language is determined by the URL and does not override the selected theme. The page title, meta description, and Open Graph title/description follow the page language.
+The project can be hosted as static files on GitHub Pages without a build command. The pages use relative CSS and script links; `data-site-root` resolves JSON and image paths from the repository root, including under a project URL such as `https://igolovic.github.io/bit-lab-website/`.
 
-For repeated content such as services and process steps, edit the corresponding arrays in both JSON files. The JavaScript creates the page elements from these values using text content, so text is not interpreted as HTML.
+When publication is approved, choose the repository root (`/`) as the Pages publishing folder if publishing from a branch. GitHub also supports a custom Actions workflow. See [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-## Configure the contact email
+A custom domain is not configured. After the domain is registered and approved, configure it in the repository's Pages settings, add the DNS records required by GitHub for that exact domain, and verify HTTPS before setting production SEO URLs. Do not guess or add domain names or DNS values to the site. See [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
-Edit `contactEmail` in `js/config.js` after BIT-LAB approves a public business email address. Until one is configured, the email button stays hidden and the page explains that the address is not set. This setting is public because all frontend files are downloaded by visitors.
+## SEO and sharing metadata
 
-## Chatbot frontend and future backend
+Each page has its own HTML `lang`, translated title and meta description, Open Graph title/description and locale, and reciprocal Croatian/English `hreflang` references. JavaScript resolves the alternate URLs against the active site origin and repository root. No production canonical URL or `og:url` is set because the custom domain is not confirmed. There is currently no sitemap; add one only after the final public URLs are known. `robots.txt` currently allows crawling without advertising an unconfigured sitemap.
 
-The chat interface is only a frontend. With `chatbotBackendUrl` empty in `js/config.js`, it displays the visitor's message and explains that the demonstration is not available. It does not generate a sample assistant answer or contact an AI service.
+## Chatbot status and future backend
 
-When a Python/FastAPI backend is built and approved, set its public HTTPS endpoint in `chatbotBackendUrl`. The current frontend expects a `POST` request with JSON `{ "message": "..." }` and a JSON response containing a string property named `reply`. Do not put an API key, password, token, or other secret in `config.js`; private credentials belong on the backend. The backend will need to allow requests from the deployed website origin.
+The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The contact email is also unset, so the email action remains hidden and the page explains that the address is not configured. There is no contact form.
 
-## Search and sharing metadata
+A future Python/FastAPI service is not implemented. The current frontend request interface is prepared for a `POST` with JSON `{ "message": "..." }` and expects a JSON response with a string `reply`. Before connecting anything, approve the service contract, configure CORS for the website origin, and store all AI provider credentials on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
 
-Each page has language-specific title and description metadata, Open Graph locale and alternate locale, and reciprocal Croatian/English `hreflang` references. The `hreflang` URLs are resolved from the current site origin at runtime, so no production domain is hard-coded. Canonical URLs, `og:url`, and a sitemap remain unconfigured until the production domain and final public URLs are confirmed. `robots.txt` allows crawling and does not advertise an unknown sitemap URL.
+## Privacy and security
 
-The favicon uses a “B” monogram from the existing BIT-LAB wordmark and purple palette. The site has SVG, 32-pixel PNG, and Apple touch icon variants.
+This is a public repository and GitHub Pages sites are publicly accessible. Only publish approved public business information. The approved business name and address are listed above. Do not add private Gmail addresses, personal phone numbers, dates of birth, personal CVs, credentials, access codes, keys, passwords, tokens, private customer information, or confidential project details. Do not imply legal compliance or invent registration, tax, VAT, owner, or customer data.
 
-## Publish with GitHub Pages
+`.gitignore` helps prevent some local files from being added, but it does not remove a file already tracked or erase it from Git history. Check carefully before staging and publishing. If private information is found in history, follow the repository owner's security process; deleting a current file alone does not remove historical copies.
 
-This project is a static website and can be served by GitHub Pages without a build command:
+## Testing and accessibility
 
-1. Commit and push the project to a GitHub repository.
-2. In that repository, open **Settings → Pages**.
-3. Under the build and deployment settings, choose deployment from a branch, select the branch containing the website, and choose the repository root (`/`) as the folder.
-4. Save the settings and open the URL GitHub Pages provides.
+There is no automated test runner or build pipeline. Before a release, use the local server and check both URLs. Run the syntax and JSON checks available in the environment, for example:
 
-The HTML pages use relative CSS and JavaScript links. The `data-site-root` value in each page lets the shared JavaScript resolve JSON and image paths from the project root. This supports both a local server and a GitHub Pages project path such as `https://igolovic.github.io/bit-lab-website/`; the English page uses `../` to reach the same project root. Before publication, confirm the repository visibility and publishing source, then use the actual published URL to configure canonical and social sharing URLs. GitHub Pages can publish from a branch and folder or a GitHub Actions workflow. The Python chatbot backend is a separate future service; GitHub Pages does not run Python applications.
+```powershell
+node --check js/main.js
+node --check js/language.js
+node --check js/chatbot.js
+node --check js/config.js
+python -m json.tool content/hr.json
+python -m json.tool content/en.json
+```
+
+Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, the mobile menu and Escape behavior, contact's unconfigured state, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
+
+Use semantic headings, `nav`, `address`, labelled form controls, descriptive image alt text, visible focus, and native links/buttons. The mobile menu's state is exposed through `aria-expanded` and `aria-controls`.
+
+## Central TODO
+
+Status meanings: **Done** means implemented and verified; **In progress** means implementation exists but verification or approval remains; **Pending** means not completed; **Future** means intentionally deferred.
+
+### Done
+
+- Separate Croatian `/` and English `/en/` static pages with JSON-backed content.
+- Shared CSS, JavaScript, and image assets; independent light/dark theme preference.
+- Static chatbot frontend unavailable state; no backend or AI service.
+- Approved business name and address shown in both page footers.
+
+### In progress
+
+- Finish and verify header/footer navigation. The same six links and order are implemented in both headers and footers; complete browser verification in both languages and at desktop/mobile sizes.
+
+### Pending
+
+- Browser-test both languages in light and dark themes, including language navigation, theme persistence, images, chatbot, and contact state.
+- Test mobile layout and navigation on real browser viewports and devices.
+- Review the public repository and Git history for accidental private information before further publication.
+- Verify any additional registration, tax, or legal details with the business owner before adding them. Do not state or imply full legal compliance without appropriate review.
+- Set up and approve a public business email address before configuring the contact link.
+- Connect the approved custom domain after registration and DNS setup.
+- Configure production canonical/social URLs and publish a sitemap once final URLs are confirmed.
+- Complete, review, and approve the new light/dark animated cat GIFs and any bottle illustration replacements before changing current assets.
+
+#### Graphic and content design refinements
+
+- Review existing and future graphics for visual elements commonly associated with generic AI-generated designs. Avoid decorative arrows and flow indicators such as `->` or arrow-led labels. Prefer clean, intentional, individually designed visuals.
+- Keep code-like expressions such as `design(); build();` out of the opening `<html>` tag and do not use them as HTML markup. If executable, place them in an appropriate `<script>` element; if displayed as text, use a dedicated visual text element. Review the relevant design implementation when addressing this item.
+- Reconsider the generic “Digital Laboratory” graphic wording. If no meaningful, creative phrase is found, explore an abstract, code-inspired visual language. Possible directions include meaningful expressions such as `concept(); design(); implementation();`, or the ASCII binary representation of `BIT-LAB`: `01000010 01001001 01010100 00101101 01001100 01000001 01000010`. Keep any result readable, professional, distinctive, and consistent with the existing brand identity.
+
+### Future
+
+- Build and approve a Python/FastAPI chatbot backend, including its API contract, hosting, CORS, and server-side secret handling.

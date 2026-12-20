@@ -85,7 +85,14 @@
     "unavailable": "Adresa e-pošte još nije konfigurirana."
   },
   "footer": {
-    "description": "Softverska rješenja za poslovne izazove."
+    "description": "Softverska rješenja za poslovne izazove.",
+    "businessInformation": {
+      "title": "Podaci o obrtu",
+      "businessName": "BIT-LAB, obrt za računalno programiranje",
+      "street": "Ulica Vlade Gotovca 28",
+      "postalAddress": "42209 Sračinec",
+      "country": "Croatia"
+    }
   },
   "errors": {
     "languageUnavailable": "Odabrani jezik nije dostupan. Prikazujemo hrvatski sadržaj.",
