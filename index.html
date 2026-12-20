@@ -4,8 +4,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="BIT-LAB — software solutions for business.">
-    <title>BIT-LAB</title>
+    <meta name="description" content="BIT-LAB razvija praktična softverska rješenja, održava i unapređuje poslovne aplikacije, povezuje poslovne sustave i izrađuje AI asistente za poslovanje." data-i18n-content="seo.description">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BIT-LAB">
+    <meta property="og:title" content="BIT-LAB | Softverska rješenja za poslovanje" data-i18n-content="seo.title">
+    <meta property="og:description" content="BIT-LAB razvija praktična softverska rješenja, održava i unapređuje poslovne aplikacije, povezuje poslovne sustave i izrađuje AI asistente za poslovanje." data-i18n-content="seo.description">
+    <title data-i18n="seo.title">BIT-LAB | Softverska rješenja za poslovanje</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/config.js" defer></script>
     <script src="js/language.js" defer></script>
@@ -17,7 +24,10 @@
     <div id="page-status" class="page-status" role="status" aria-live="polite"></div>
 
     <header class="site-header">
-      <a class="site-name" href="#home" aria-label="BIT-LAB home">BIT-LAB</a>
+      <a class="site-brand" href="#home" aria-label="BIT-LAB home">
+        <img class="site-mascot" src="images/cat.jpeg" data-theme-light-src="images/cat.jpeg" data-theme-dark-src="images/cat-dark.png" alt="" width="48" height="48">
+        <span class="site-name">BIT-LAB</span>
+      </a>
       <button class="navigation-toggle" id="navigation-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n="navigation.menu">Menu</button>
       <nav aria-label="Main navigation" data-i18n-aria-label="navigation.label">
         <ul class="navigation-list" id="primary-navigation">
@@ -32,18 +42,28 @@
       <div class="language-selector" aria-label="Language" data-i18n-aria-label="language.label">
         <button type="button" data-language="hr" aria-pressed="true">HR</button>
         <button type="button" data-language="en" aria-pressed="false">EN</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Promijeni temu" aria-pressed="false" data-i18n-aria-label="theme.toggleLabel" hidden>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
       </div>
     </header>
 
     <main id="main-content">
       <section class="page-section hero" id="home" aria-labelledby="hero-title">
-        <div class="content-width">
-          <h1 id="hero-title" data-i18n="hero.title">Software solutions that simplify your business.</h1>
-          <p data-i18n="hero.description">We help businesses improve existing applications, connect business systems, and find practical solutions to everyday challenges.</p>
-          <div class="action-list">
-            <a class="button" href="#contact" data-i18n="hero.primaryAction">Let's discuss your project</a>
-            <a class="button button-secondary" href="#ai-assistant" data-i18n="hero.secondaryAction">Try our AI assistant</a>
+        <div class="content-width hero-layout">
+          <div class="hero-copy">
+            <h1 id="hero-title" data-i18n="hero.title">Software solutions that simplify your business.</h1>
+            <p data-i18n="hero.description">We help businesses improve existing applications, connect business systems, and find practical solutions to everyday challenges.</p>
+            <div class="action-list">
+              <a class="button" href="#contact" data-i18n="hero.primaryAction">Let's discuss your project</a>
+              <a class="button button-secondary" href="#ai-assistant" data-i18n="hero.secondaryAction">Try our AI assistant</a>
+            </div>
           </div>
+          <figure class="hero-visual">
+            <div class="hero-visual-halo" aria-hidden="true"></div>
+            <img class="hero-illustration" src="images/bottle-hr.jpeg" data-i18n-src="hero.illustration" data-i18n-alt="hero.illustrationAlt" alt="Ilustracija ljubičaste laboratorijske tikvice s hrvatskim natpisima i motivima programskog koda." width="1063" height="1008">
+          </figure>
         </div>
       </section>
 
@@ -92,7 +112,7 @@
         <div class="content-width">
           <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
           <p data-i18n="contact.description"></p>
-          <a class="button" id="contact-email" href="mailto:" hidden data-i18n="contact.button">Email BIT-LAB</a>
+          <a class="button" id="contact-email" hidden data-i18n="contact.button">Email BIT-LAB</a>
           <p id="contact-unavailable" role="status" data-i18n="contact.unavailable"></p>
         </div>
       </section>

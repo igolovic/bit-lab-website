@@ -1,4 +1,39 @@
 (function () {
+  const themeStorageKey = "bitlab-theme";
+
+  function applyTheme(theme) {
+    const selectedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = selectedTheme;
+
+    const mascot = document.querySelector(".site-mascot");
+    const mascotSource = selectedTheme === "dark" ? mascot?.dataset.themeDarkSrc : mascot?.dataset.themeLightSrc;
+    if (mascotSource) mascot.src = mascotSource;
+    window.BITLAB_LANGUAGE?.refreshThemeImages();
+
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) toggle.setAttribute("aria-pressed", String(selectedTheme === "dark"));
+  }
+
+  function initializeTheme() {
+    const toggle = document.getElementById("theme-toggle");
+    let theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+    try {
+      const savedTheme = localStorage.getItem(themeStorageKey);
+      if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+    } catch { /* The system preference remains available when storage is disabled. */ }
+
+    applyTheme(theme);
+    if (!toggle) return;
+
+    toggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { localStorage.setItem(themeStorageKey, nextTheme); } catch { /* The current page still changes when storage is disabled. */ }
+    });
+    toggle.hidden = false;
+  }
+
   function initializeNavigation() {
     const toggle = document.getElementById("navigation-toggle");
     const navigation = document.getElementById("primary-navigation");
@@ -43,6 +78,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
+    initializeTheme();
     initializeNavigation();
     window.BITLAB_CHATBOT.initialize();
     configureContact();

@@ -7,6 +7,21 @@
     return path.split(".").reduce((value, part) => value && value[part], object);
   }
 
+  function getThemeImageSource(source) {
+    if (typeof source === "string") return source;
+    if (!source || typeof source !== "object") return "";
+
+    const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    return source[theme] || source.light || "";
+  }
+
+  function updateIllustrationSources(data) {
+    document.querySelectorAll("[data-i18n-src]").forEach((element) => {
+      const source = getThemeImageSource(getValue(data, element.dataset.i18nSrc));
+      if (source) element.src = source;
+    });
+  }
+
   async function loadTranslations(language) {
     if (translations[language]) return translations[language];
 
@@ -58,7 +73,7 @@
     container.replaceChildren();
     steps.forEach((step) => {
       const item = document.createElement("li");
-      const heading = document.createElement("strong");
+      const heading = document.createElement("h3");
       heading.textContent = step.title;
       const description = document.createElement("p");
       description.textContent = step.description;
@@ -80,6 +95,16 @@
     document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
       const value = getValue(data, element.dataset.i18nAriaLabel);
       if (typeof value === "string") element.setAttribute("aria-label", value);
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+      const value = getValue(data, element.dataset.i18nContent);
+      if (typeof value === "string") element.setAttribute("content", value);
+    });
+    document.querySelectorAll("[data-i18n-src]").forEach((element) => {
+      const source = getThemeImageSource(getValue(data, element.dataset.i18nSrc));
+      const altText = getValue(data, element.dataset.i18nAlt);
+      if (source) element.src = source;
+      if (typeof altText === "string") element.alt = altText;
     });
 
     renderServices(data.services.items);
@@ -129,6 +154,10 @@
       else if (savedLanguage === "hr") await setLanguage("hr");
     },
     setLanguage,
+    refreshThemeImages: function () {
+      const data = translations[currentLanguage];
+      if (data) updateIllustrationSources(data);
+    },
     getCurrentLanguage: () => currentLanguage
   };
 })();
