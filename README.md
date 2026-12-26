@@ -10,6 +10,7 @@ BIT-LAB is a Croatian software development business focused on practical softwar
 
 - **Business name (English rendering):** BIT-LAB, a Croatian computer programming business. The Croatian page retains the official local wording.
 - **Address:** `Ulica Vlade Gotovca 28`, `42209 Sračinec`, `Croatia`
+- **Public business email:** `team.bit.lab@gmail.com`
 
 BIT-LAB has operated since January 2023. The professional software development experience behind it dates back to 2009. The About content describes experience gained in projects and work environments involving named organizations. Those organizations must not be described as BIT-LAB customers unless that relationship is separately verified and approved; their approved names remain in the language content files.
 
@@ -122,7 +123,7 @@ bit-lab-website/
 - `js/main.js` — initializes the theme, responsive navigation, contact state, and copyright year.
 - `js/language.js` — loads the JSON selected by the page's `lang`, applies text and metadata, renders repeated content, updates language-specific image sources, and resolves project-root paths.
 - `js/chatbot.js` — validates input, displays messages and loading/error states, and contains the future backend request interface.
-- `js/config.js` — public frontend settings. `contactEmail` and `chatbotBackendUrl` are currently empty.
+- `js/config.js` — public frontend settings. `contactEmail` is set to the approved business address; `chatbotBackendUrl` remains empty.
 - `images/` — current illustrations and site icons; see the asset list above.
 - `.gitignore` — excludes common OS files, local environment files, logs, and generated dependency/build folders.
 - `robots.txt` — currently permits crawling. No sitemap is listed because production URLs are not configured.
@@ -160,7 +161,7 @@ Each page has its own HTML `lang`, translated title and meta description, Open G
 
 ## Chatbot status and future backend
 
-The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The contact email is also unset, so the email action remains hidden and the page explains that the address is not configured. There is no contact form.
+The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The configured business email is shown through the contact action; there is no contact form.
 
 A future Python/FastAPI service is not implemented. The current frontend request interface is prepared for a `POST` with JSON `{ "message": "..." }` and expects a JSON response with a string `reply`. Before connecting anything, approve the service contract, configure CORS for the website origin, and store all AI provider credentials on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
 
@@ -183,7 +184,7 @@ python -m json.tool content/hr.json
 python -m json.tool content/en.json
 ```
 
-Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, mobile navigation visibility and keyboard access, contact's unconfigured state, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
+Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, mobile navigation visibility and keyboard access, the configured `mailto:` contact action, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
 
 Use semantic headings, `nav`, `address`, labelled form controls, descriptive image alt text, visible focus, and native links/buttons. The mobile menu's state is exposed through `aria-expanded` and `aria-controls`.
 
@@ -197,6 +198,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Shared CSS, JavaScript, and image assets; independent light/dark theme preference.
 - Static chatbot frontend unavailable state; no backend or AI service.
 - Approved business name and address shown in both page footers.
+- Approved public business email configured for the contact action.
 
 ### In progress
 
@@ -208,7 +210,6 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Test mobile layout and navigation on real browser viewports and devices.
 - Review the public repository and Git history for accidental private information before further publication.
 - Verify any additional registration, tax, or legal details with the business owner before adding them. Do not state or imply full legal compliance without appropriate review.
-- Set up and approve a public business email address before configuring the contact link.
 - Connect the approved custom domain after registration and DNS setup.
 - Configure production canonical/social URLs and publish a sitemap once final URLs are confirmed.
 - Complete, review, and approve the new light/dark animated cat GIFs and any bottle illustration replacements before changing current assets.

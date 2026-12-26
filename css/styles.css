@@ -230,8 +230,8 @@ summary:focus-visible {
 @media (max-width: 52rem) {
   .site-header { flex-wrap: wrap; }
   .site-header nav { order: 4; width: 100%; margin-left: 0; }
-  .navigation-list { flex-direction: column; gap: 0; padding-block: var(--space-small); }
-  .navigation-list a { display: block; padding: 0.6rem 0; }
+  .navigation-list { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.25rem; }
+  .navigation-list a { display: block; padding: 0.2rem 0; }
   .card-grid { grid-template-columns: 1fr; }
 }
 
