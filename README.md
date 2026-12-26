@@ -37,7 +37,7 @@ The site has two static HTML page shells with the same sections and IDs:
 3. Services (`#services`)
 4. About (`#about`)
 5. How we work (`#process`)
-6. AI assistant demonstration (`#ai-assistant`)
+6. AI assistant development status (`#ai-assistant`)
 7. Contact (`#contact`)
 8. Footer with business information and copyright year
 
@@ -67,7 +67,7 @@ The current design uses a lavender and purple palette, rounded cards and buttons
 
 Additional variables cover the header, hero gradients and glow, errors, shadows, spacing, content width, and the system font stack. The first visit follows `prefers-color-scheme`; a manual choice is saved and restored when local storage is available. The website uses no downloaded font files or external font service.
 
-The layout adapts through CSS breakpoints at `52rem`, `40rem`, and `30rem`. The hero and service/process layouts collapse for narrower screens, the mobile header uses the collapsible navigation, and chatbot controls and footer stack on small viewports. Reduced-motion preferences are respected. Keep text readable, buttons usable by touch, focus visible, and avoid horizontal overflow.
+The layout adapts through CSS breakpoints at `52rem`, `40rem`, and `30rem`. The hero and service/process layouts collapse for narrower screens, the mobile header uses the collapsible navigation, and the assistant status notice and footer adapt to small viewports. Reduced-motion preferences are respected. Keep text readable, buttons usable by touch, focus visible, and avoid horizontal overflow.
 
 ## Image assets and graphic design handoff
 
@@ -122,7 +122,7 @@ bit-lab-website/
 - `css/styles.css` — layout, responsive rules, typography, theme variables, focus styles, and visual design. It contains no website behavior.
 - `js/main.js` — initializes the theme, responsive navigation, contact state, and copyright year.
 - `js/language.js` — loads the JSON selected by the page's `lang`, applies text and metadata, renders repeated content, updates language-specific image sources, and resolves project-root paths.
-- `js/chatbot.js` — validates input, displays messages and loading/error states, and contains the future backend request interface.
+- `js/chatbot.js` — retains the future chat form behavior and backend request interface; the public page currently shows an in-development status and does not expose a chat form.
 - `js/config.js` — public frontend settings. `contactEmail` is set to the approved business address; `chatbotBackendUrl` remains empty.
 - `images/` — current illustrations and site icons; see the asset list above.
 - `.gitignore` — excludes common OS files, local environment files, logs, and generated dependency/build folders.
@@ -147,6 +147,12 @@ JSON is loaded with `fetch`, so use a local HTTP server rather than opening an H
 
 Python is only needed for this local static server; it is not part of the website runtime. No dependency installation is required.
 
+## Footer release version
+
+The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.02`.
+
+The copyright year is filled automatically by JavaScript on each page load. The release stamp is static in both footer lines and this README because GitHub Pages publishes the files from `main` without a build step. For every push to `main` or merge into `main`, increment the two-digit suffix once (for example, `.01` to `.02`) and update the date prefix to that deployment date in `YYYYMMDD` format. Include the same updated stamp in both HTML files and this README in the change being deployed. Pushes to feature branches do not increment the public version.
+
 ## Hosting and future custom domain
 
 The project can be hosted as static files on GitHub Pages without a build command. The pages use relative CSS and script links; `data-site-root` resolves JSON and image paths from the repository root, including under a project URL such as `https://igolovic.github.io/bit-lab-website/`.
@@ -161,7 +167,7 @@ Each page has its own HTML `lang`, translated title and meta description, Open G
 
 ## Chatbot status and future backend
 
-The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The configured business email is shown as a visible `mailto:` link so visitors can see the recipient before opening their email app; there is no contact form.
+The AI assistant is still in development and has no live chat interface. The page shows an availability notice and a link to the contact section so visitors do not enter messages that cannot be answered. No AI service is connected. The configured business email is shown as a visible `mailto:` link so visitors can see the recipient before opening their email app; there is no contact form.
 
 A future Python/FastAPI service is not implemented. The current frontend request interface is prepared for a `POST` with JSON `{ "message": "..." }` and expects a JSON response with a string `reply`. Before connecting anything, approve the service contract, configure CORS for the website origin, and store all AI provider credentials on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
 
@@ -184,7 +190,7 @@ python -m json.tool content/hr.json
 python -m json.tool content/en.json
 ```
 
-Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, mobile navigation visibility and keyboard access, the configured `mailto:` contact action, and the chatbot's unavailable state. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
+Also verify HTML section IDs and internal links, CSS/JavaScript/JSON/image requests, and that both language versions load their own content. In a browser, check Croatian and English in both themes, header/footer links, mobile navigation visibility and keyboard access, the configured `mailto:` contact action, and the AI assistant status notice. Check desktop and mobile widths, keyboard focus, contrast, screen-reader labels, reduced-motion behavior, browser console errors, and horizontal overflow. Do not report browser checks as complete unless a browser was actually used.
 
 Use semantic headings, `nav`, `address`, labelled form controls, descriptive image alt text, visible focus, and native links/buttons. The mobile menu's state is exposed through `aria-expanded` and `aria-controls`.
 
@@ -196,7 +202,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 
 - Separate Croatian `/` and English `/en/` static pages with JSON-backed content.
 - Shared CSS, JavaScript, and image assets; independent light/dark theme preference.
-- Static chatbot frontend unavailable state; no backend or AI service.
+- AI assistant status notice; no chat form, backend, or AI service.
 - Approved business name and address shown in both page footers.
 - Approved public business email configured for the contact action.
 
@@ -206,7 +212,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 
 ### Pending
 
-- Browser-test both languages in light and dark themes, including language navigation, theme persistence, images, chatbot, and contact state.
+- Browser-test both languages in light and dark themes, including language navigation, theme persistence, images, AI assistant status notice, and contact state.
 - Test mobile layout and navigation on real browser viewports and devices.
 - Review the public repository and Git history for accidental private information before further publication.
 - Verify any additional registration, tax, or legal details with the business owner before adding them. Do not state or imply full legal compliance without appropriate review.

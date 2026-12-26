@@ -47,6 +47,7 @@
   },
   "about": {
     "title": "Why Work with BIT-LAB?",
+    "mascotLabel": "Show the cat's message",
     "introduction": "BIT-LAB has been operating since January 2023, building on professional software development experience dating back to 2009. Over the years, we have gained experience developing and maintaining business applications across different business environments and projects involving organizations such as Siemens Energy GmbH & Co. KG and the Government of Lower Austria (Niederösterreichische Landesregierung). We apply this experience to developing practical software solutions, improving existing applications, and integrating business systems, always focusing on real business needs.",
     "values": [
       "Practical solutions without unnecessary complexity.",
@@ -66,14 +67,16 @@
   },
   "chatbot": {
     "conversationLabel": "Conversation",
-    "title": "AI assistant demonstration",
-    "description": "This is an interface for a future assistant demonstration. It is not connected to an AI service in this version.",
+    "title": "AI assistant",
+    "statusLabel": "In development",
+    "statusMessage": "The AI assistant is currently in development. Chat is not available yet.",
+    "contactLink": "For enquiries about AI solutions, contact us.",
     "inputLabel": "Your message",
     "inputPlaceholder": "Type a message",
     "send": "Send",
     "loading": "Processing your message…",
     "emptyMessage": "Type a message before sending.",
-    "unavailable": "The assistant demonstration is not available yet.",
+    "unavailable": "The AI assistant is still in development. Chat is not available yet.",
     "backendError": "The assistant is currently unavailable. Please try again later.",
     "userLabel": "You",
     "assistantLabel": "Assistant"

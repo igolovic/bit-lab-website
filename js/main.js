@@ -63,10 +63,29 @@
     }
   }
 
+  function initializeMascotTooltip() {
+    const frame = document.querySelector(".about-mascot-frame");
+    const trigger = frame?.querySelector(".about-mascot-trigger");
+    if (!frame || !trigger) return;
+
+    let hideTimer;
+    trigger.addEventListener("click", () => {
+      // Touch devices have no hover, so show the tooltip briefly after a tap.
+      if (window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) return;
+
+      window.clearTimeout(hideTimer);
+      frame.dataset.purrActive = "true";
+      hideTimer = window.setTimeout(() => {
+        delete frame.dataset.purrActive;
+      }, 2000);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", async () => {
     initializeTheme();
     window.BITLAB_CHATBOT.initialize();
     configureContact();
+    initializeMascotTooltip();
     document.getElementById("current-year").textContent = String(new Date().getFullYear());
 
     await window.BITLAB_LANGUAGE.initialize();

@@ -17,11 +17,11 @@
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" sizes="180x180">
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css?v=7">
     <script src="../js/config.js" defer></script>
     <script src="../js/language.js" defer></script>
     <script src="../js/chatbot.js" defer></script>
-    <script src="../js/main.js" defer></script>
+    <script src="../js/main.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="accessibility.skipLink">Skip to content</a>
@@ -82,10 +82,13 @@
         <div class="content-width">
           <div class="about-layout">
             <div class="about-mascot-frame">
-              <picture class="about-mascot-picture">
-                <source srcset="../images/cat.jpeg" media="(prefers-reduced-motion: reduce)">
-                <img class="about-mascot" src="../images/cyber-cat-animated.webp?v=4" alt="" width="440" height="440" loading="lazy">
-              </picture>
+              <button class="about-mascot-trigger" type="button" aria-label="Show the cat's message" data-i18n-aria-label="about.mascotLabel" aria-describedby="cat-purr-tooltip">
+                <picture class="about-mascot-picture">
+                  <source srcset="../images/cat.jpeg" media="(prefers-reduced-motion: reduce)">
+                  <img class="about-mascot" src="../images/cyber-cat-animated.webp?v=4" alt="" width="440" height="440" loading="lazy">
+                </picture>
+              </button>
+              <span class="cat-purr-tooltip" id="cat-purr-tooltip" role="tooltip">prrr...</span>
             </div>
             <div class="about-copy">
               <h2 id="about-title" data-i18n="about.title">Why BIT-LAB?</h2>
@@ -105,19 +108,11 @@
 
       <section class="page-section" id="ai-assistant" aria-labelledby="chatbot-title">
         <div class="content-width">
-          <h2 id="chatbot-title" data-i18n="chatbot.title">AI assistant demonstration</h2>
-          <p data-i18n="chatbot.description"></p>
-          <div class="chat-panel">
-            <ol class="chat-messages" id="chat-messages" aria-label="Conversation" data-i18n-aria-label="chatbot.conversationLabel" aria-live="polite"></ol>
-            <p class="chat-loading" id="chat-loading" role="status" aria-live="polite" hidden data-i18n="chatbot.loading">Waiting for a response…</p>
-            <p class="chat-error" id="chat-error" role="alert" hidden></p>
-            <form id="chat-form" class="chat-form" novalidate>
-              <label for="chat-input" data-i18n="chatbot.inputLabel">Your message</label>
-              <div class="chat-controls">
-                <input id="chat-input" name="message" type="text" autocomplete="off" data-i18n-placeholder="chatbot.inputPlaceholder" placeholder="Type a message">
-                <button class="button" id="chat-send" type="submit" data-i18n="chatbot.send">Send</button>
-              </div>
-            </form>
+          <h2 id="chatbot-title" data-i18n="chatbot.title">AI assistant</h2>
+          <div class="chatbot-status">
+            <span class="chatbot-status-label" data-i18n="chatbot.statusLabel">In development</span>
+            <p data-i18n="chatbot.statusMessage">The AI assistant is currently in development. Chat is not available yet.</p>
+            <a class="chatbot-status-link" href="#contact" data-i18n="chatbot.contactLink">For enquiries about AI solutions, contact us.</a>
           </div>
         </div>
       </section>
@@ -168,7 +163,7 @@
             <li><a href="#contact" data-i18n="navigation.contact">Contact</a></li>
           </ul>
         </nav>
-        <p>© <span id="current-year"></span> BIT-LAB</p>
+        <p>© <span id="current-year"></span> BIT-LAB · v20261226.02</p>
       </div>
     </footer>
   </body>
