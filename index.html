@@ -30,7 +30,10 @@
     <header class="site-header">
       <a class="site-brand" href="#home" aria-label="BIT-LAB home">
         <img class="site-mascot" src="images/cat.jpeg" data-theme-light-src="images/cat.jpeg" data-theme-dark-src="images/cat-dark.png" alt="" width="48" height="48">
-        <span class="site-name">BIT-LAB</span>
+        <span class="site-brand-copy">
+          <span class="site-name">BIT-LAB</span>
+          <span class="site-tagline">Razvoj softvera za vaše poslovanje</span>
+        </span>
       </a>
       <nav aria-label="Main navigation" data-i18n-aria-label="navigation.label">
         <ul class="navigation-list" id="primary-navigation">
@@ -43,9 +46,8 @@
         </ul>
       </nav>
       <div class="language-selector" aria-label="Language" data-i18n-aria-label="language.label">
-        <a href="./" data-language="hr" hreflang="hr" lang="hr" aria-current="page">HR</a>
-        <a href="en/" data-language="en" hreflang="en" lang="en">EN</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Promijeni temu" aria-pressed="false" data-i18n-aria-label="theme.toggleLabel" hidden>
+        <a href="en/" hreflang="en" lang="en" aria-label="Promijeni jezik na engleski" data-tooltip="Engleski jezik">EN</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Uključi tamnu temu" data-tooltip="Uključi tamnu temu" aria-pressed="false" hidden>
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
         </button>
@@ -64,7 +66,6 @@
             </div>
           </div>
           <figure class="hero-visual">
-            <div class="hero-visual-halo" aria-hidden="true"></div>
             <img class="hero-illustration" src="images/bottle-hr.jpeg" data-i18n-src="hero.illustration" data-i18n-alt="hero.illustrationAlt" alt="Ilustracija ljubičaste laboratorijske tikvice s hrvatskim natpisima i motivima programskog koda." width="1063" height="1008">
           </figure>
         </div>
@@ -79,9 +80,19 @@
 
       <section class="page-section" id="about" aria-labelledby="about-title">
         <div class="content-width">
-          <h2 id="about-title" data-i18n="about.title">Why BIT-LAB?</h2>
-          <p data-i18n="about.introduction"></p>
-          <ul class="value-list" data-render="values"></ul>
+          <div class="about-layout">
+            <div class="about-mascot-frame">
+              <picture class="about-mascot-picture">
+                <source srcset="images/cat.jpeg" media="(prefers-reduced-motion: reduce)">
+                <img class="about-mascot" src="images/cyber-cat-animated.webp?v=4" alt="" width="440" height="440" loading="lazy">
+              </picture>
+            </div>
+            <div class="about-copy">
+              <h2 id="about-title" data-i18n="about.title">Why BIT-LAB?</h2>
+              <p data-i18n="about.introduction"></p>
+              <ul class="value-list" data-render="values"></ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -113,13 +124,21 @@
 
       <section class="page-section" id="contact" aria-labelledby="contact-title">
         <div class="content-width">
-          <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
-          <p data-i18n="contact.description"></p>
-          <p class="contact-email-address" id="contact-email-row" hidden>
-            <span data-i18n="contact.emailLabel">Adresa e-pošte:</span>
-            <a id="contact-email"></a>
-          </p>
-          <p id="contact-unavailable" role="status" hidden data-i18n="contact.unavailable"></p>
+          <div class="contact-card">
+            <div class="contact-card-copy">
+              <h2 id="contact-title">Razgovarajmo o vašem projektu</h2>
+              <p data-i18n="contact.description"></p>
+            </div>
+            <div class="contact-card-action">
+              <p class="contact-email-address" id="contact-email-row" hidden>
+                <span class="contact-email-link-row">
+                  <svg class="contact-email-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+                  <a id="contact-email"></a>
+                </span>
+              </p>
+              <p id="contact-unavailable" role="status" hidden data-i18n="contact.unavailable"></p>
+            </div>
+          </div>
         </div>
       </section>
     </main>

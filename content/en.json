@@ -79,9 +79,8 @@
     "assistantLabel": "Assistant"
   },
   "contact": {
-    "title": "Contact",
+    "title": "Let's discuss your project",
     "description": "Have an idea or a problem that needs solving? Get in touch and let's discuss a possible solution.",
-    "emailLabel": "Email address:",
     "unavailable": "The email address has not been configured yet."
   },
   "footer": {

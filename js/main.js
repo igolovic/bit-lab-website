@@ -11,7 +11,16 @@
     window.BITLAB_LANGUAGE?.refreshThemeImages();
 
     const toggle = document.getElementById("theme-toggle");
-    if (toggle) toggle.setAttribute("aria-pressed", String(selectedTheme === "dark"));
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(selectedTheme === "dark"));
+      const croatian = document.documentElement.lang === "hr";
+      const targetTheme = selectedTheme === "dark" ? "light" : "dark";
+      const label = croatian
+        ? (targetTheme === "dark" ? "Uključi tamnu temu" : "Uključi svijetlu temu")
+        : (targetTheme === "dark" ? "Turn on dark theme" : "Turn on light theme");
+      toggle.setAttribute("aria-label", label);
+      toggle.dataset.tooltip = label;
+    }
   }
 
   function initializeTheme() {

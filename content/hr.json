@@ -79,9 +79,8 @@
     "assistantLabel": "Asistent"
   },
   "contact": {
-    "title": "Kontakt",
+    "title": "Razgovarajmo o vašem projektu",
     "description": "Imate ideju ili problem koji treba riješiti? Javite nam se i razgovarajmo o mogućem rješenju.",
-    "emailLabel": "Adresa e-pošte:",
     "unavailable": "Adresa e-pošte još nije konfigurirana."
   },
   "footer": {
