@@ -149,7 +149,7 @@ Python is only needed for this local static server; it is not part of the websit
 
 ## Footer release version
 
-The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.02`.
+The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.03`.
 
 The copyright year is filled automatically by JavaScript on each page load. The release stamp is static in both footer lines and this README because GitHub Pages publishes the files from `main` without a build step. For every push to `main` or merge into `main`, increment the two-digit suffix once (for example, `.01` to `.02`) and update the date prefix to that deployment date in `YYYYMMDD` format. Include the same updated stamp in both HTML files and this README in the change being deployed. Pushes to feature branches do not increment the public version.
 
@@ -203,6 +203,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Separate Croatian `/` and English `/en/` static pages with JSON-backed content.
 - Shared CSS, JavaScript, and image assets; independent light/dark theme preference.
 - AI assistant status notice; no chat form, backend, or AI service.
+- About text names the Government of Lower Austria and gives the Croatian translation alongside its official German name.
 - Approved business name and address shown in both page footers.
 - Approved public business email configured for the contact action.
 
@@ -223,7 +224,6 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 #### Graphic and content design refinements
 
 - Replace the current B-monogram favicon with a cat icon based on the existing cat artwork. Check that it reads clearly at browser-tab and touch-icon sizes. Prepare any adaptation as a candidate (Nano Bannano or a manual edit may be explored if needed); review and approve it before replacing the current favicon files.
-- Add a short English and Croatian parenthetical explanation next to `Niederösterreichische Landesregierung` in the respective About texts. The English wording is “Government of Lower Austria”; confirm the proposed Croatian wording before adding it only in `content/hr.json`. Preserve the organization name and do not imply that it is a BIT-LAB customer.
 - Review existing and future graphics for visual elements commonly associated with generic AI-generated designs. Avoid decorative arrows and flow indicators such as `->` or arrow-led labels. Prefer clean, intentional, individually designed visuals.
 - Keep code-like expressions such as `design(); build();` out of the opening `<html>` tag and do not use them as HTML markup. If executable, place them in an appropriate `<script>` element; if displayed as text, use a dedicated visual text element. Review the relevant design implementation when addressing this item.
 - Reconsider the generic “Digital Laboratory” graphic wording. If no meaningful, creative phrase is found, explore an abstract, code-inspired visual language. Possible directions include meaningful expressions such as `concept(); design(); implementation();`, or the ASCII binary representation of `BIT-LAB`: `01000010 01001001 01010100 00101101 01001100 01000001 01000010`. Keep any result readable, professional, distinctive, and consistent with the existing brand identity.
