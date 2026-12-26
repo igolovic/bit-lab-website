@@ -129,7 +129,7 @@ bit-lab-website/
 - `robots.txt` — currently permits crawling. No sitemap is listed because production URLs are not configured.
 - `README.md` — the sole authoritative specification and development handbook.
 
-The project uses HTML5, CSS, vanilla JavaScript, and JSON. It has no frontend framework, package manager, build step, database, login, administration panel, contact form, analytics, or external runtime dependency. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. Do not add a vector database, retrieval system, or other excluded feature as part of the current frontend.
+The project uses HTML5, CSS, vanilla JavaScript, and JSON. It has no frontend framework, package manager, build step, database, login, administration panel, or contact form. Google Analytics 4 is installed on both language pages with the Google tag and measurement ID `G-5YFH9G5GQH`; this loads Google's script and sends analytics data. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. Do not add a vector database, retrieval system, or other excluded feature as part of the current frontend.
 
 ## Local development
 
@@ -149,7 +149,7 @@ Python is only needed for this local static server; it is not part of the websit
 
 ## Footer release version
 
-The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.03`.
+The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.04`.
 
 The copyright year is filled automatically by JavaScript on each page load. The release stamp is static in both footer lines and this README because GitHub Pages publishes the files from `main` without a build step. For every push to `main` or merge into `main`, increment the two-digit suffix once (for example, `.01` to `.02`) and update the date prefix to that deployment date in `YYYYMMDD` format. Include the same updated stamp in both HTML files and this README in the change being deployed. Pushes to feature branches do not increment the public version.
 
@@ -174,6 +174,8 @@ A future Python/FastAPI service is not implemented. The current frontend request
 ## Privacy and security
 
 This is a public repository and GitHub Pages sites are publicly accessible. Only publish approved public business information. The approved business name and address are listed above. Do not add private Gmail addresses, personal phone numbers, dates of birth, personal CVs, credentials, access codes, keys, passwords, tokens, private customer information, or confidential project details. Do not imply legal compliance or invent registration, tax, VAT, owner, or customer data.
+
+Google Analytics 4 is active on both language pages and can collect website usage data. Review the public privacy information and applicable consent requirements with the business owner before treating the analytics setup as ready for production. Do not send personal or sensitive information to Google Analytics.
 
 `.gitignore` helps prevent some local files from being added, but it does not remove a file already tracked or erase it from Git history. Check carefully before staging and publishing. If private information is found in history, follow the repository owner's security process; deleting a current file alone does not remove historical copies.
 
@@ -206,6 +208,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - About text names the Government of Lower Austria and gives the Croatian translation alongside its official German name.
 - Approved business name and address shown in both page footers.
 - Approved public business email configured for the contact action.
+- Google Analytics 4 tag installed on both language pages with measurement ID `G-5YFH9G5GQH`.
 
 ### In progress
 
@@ -216,6 +219,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Browser-test both languages in light and dark themes, including language navigation, theme persistence, images, AI assistant status notice, and contact state.
 - Test mobile layout and navigation on real browser viewports and devices.
 - Review the public repository and Git history for accidental private information before further publication.
+- Review and publish appropriate privacy information and determine whether an analytics consent interface is required before broader production use.
 - Verify any additional registration, tax, or legal details with the business owner before adding them. Do not state or imply full legal compliance without appropriate review.
 - Connect the approved custom domain after registration and DNS setup.
 - Configure production canonical/social URLs and publish a sitemap once final URLs are confirmed.
