@@ -114,7 +114,9 @@ bit-lab-website/
 ├── images/
 ├── README.md
 ├── .gitignore
-└── robots.txt
+├── CNAME
+├── robots.txt
+└── sitemap.xml
 ```
 
 - `index.html` and `en/index.html` — separate Croatian and English page shells. Keep their IDs and section structure aligned. Both use the shared CSS, JavaScript, and image directory.
@@ -126,7 +128,9 @@ bit-lab-website/
 - `js/config.js` — public frontend settings. `contactEmail` is set to the approved business address; `chatbotBackendUrl` remains empty.
 - `images/` — current illustrations and site icons; see the asset list above.
 - `.gitignore` — excludes common OS files, local environment files, logs, and generated dependency/build folders.
-- `robots.txt` — currently permits crawling. No sitemap is listed because production URLs are not configured.
+- `CNAME` — GitHub Pages custom domain, `bit-lab.hr`.
+- `robots.txt` — permits crawling and advertises the production sitemap.
+- `sitemap.xml` — lists the canonical Croatian and English home pages.
 - `README.md` — the sole authoritative specification and development handbook.
 
 The project uses HTML5, CSS, vanilla JavaScript, and JSON. It has no frontend framework, package manager, build step, database, login, administration panel, contact form, analytics, or external runtime dependency. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. Do not add a vector database, retrieval system, or other excluded feature as part of the current frontend.
@@ -153,17 +157,19 @@ The footer on both language pages displays the JavaScript-updated copyright year
 
 The copyright year is filled automatically by JavaScript on each page load. The release stamp is static in both footer lines and this README because GitHub Pages publishes the files from `main` without a build step. For every push to `main` or merge into `main`, increment the two-digit suffix once (for example, `.01` to `.02`) and update the date prefix to that deployment date in `YYYYMMDD` format. Include the same updated stamp in both HTML files and this README in the change being deployed. Pushes to feature branches do not increment the public version.
 
-## Hosting and future custom domain
+## Hosting and custom domain
 
 The project can be hosted as static files on GitHub Pages without a build command. The pages use relative CSS and script links; `data-site-root` resolves JSON and image paths from the repository root, including under a project URL such as `https://igolovic.github.io/bit-lab-website/`.
 
 When publication is approved, choose the repository root (`/`) as the Pages publishing folder if publishing from a branch. GitHub also supports a custom Actions workflow. See [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-A custom domain is not configured. After the domain is registered and approved, configure it in the repository's Pages settings, add the DNS records required by GitHub for that exact domain, and verify HTTPS before setting production SEO URLs. Do not guess or add domain names or DNS values to the site. See [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+The public site is served from `https://bit-lab.hr/` through GitHub Pages. The repository's `CNAME` file contains the apex domain, and the production site responds over HTTPS. Keep GitHub Pages configured for this exact domain and retain the DNS records required by GitHub. See [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
 ## SEO and sharing metadata
 
-Each page has its own HTML `lang`, translated title and meta description, Open Graph title/description and locale, and reciprocal Croatian/English `hreflang` references. JavaScript resolves the alternate URLs against the active site origin and repository root. No production canonical URL or `og:url` is set because the custom domain is not confirmed. There is currently no sitemap; add one only after the final public URLs are known. `robots.txt` currently allows crawling without advertising an unconfigured sitemap.
+Each language page has a localized title and meta description, a self-referencing canonical URL, a matching Open Graph URL, and reciprocal Croatian/English `hreflang` links. The Croatian home page is the `x-default` target. `robots.txt` allows crawling and advertises `https://bit-lab.hr/sitemap.xml`, which lists the two canonical home pages. The Croatian home page also includes `WebSite` and `Organization` JSON-LD with the public business name, URL, email, and address. These signals help search engines understand the site and business; they do not guarantee rankings or a particular search display.
+
+After confirming domain ownership in [Google Search Console](https://search.google.com/search-console), submit the sitemap and inspect both language URLs for indexing issues. The `.hr` country-code domain is a useful Croatia signal, but it does not replace clear service content, matching titles, or ongoing Search Console checks.
 
 ## Chatbot status and future backend
 
@@ -204,6 +210,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Shared CSS, JavaScript, and image assets; independent light/dark theme preference.
 - AI assistant status notice; no chat form, backend, or AI service.
 - About text names the Government of Lower Austria and gives the Croatian translation alongside its official German name.
+- GitHub Pages custom domain `bit-lab.hr`, canonical and localized URL metadata, sitemap, robots declaration, and homepage organization/site structured data.
 - Approved business name and address shown in both page footers.
 - Approved public business email configured for the contact action.
 
@@ -217,8 +224,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 - Test mobile layout and navigation on real browser viewports and devices.
 - Review the public repository and Git history for accidental private information before further publication.
 - Verify any additional registration, tax, or legal details with the business owner before adding them. Do not state or imply full legal compliance without appropriate review.
-- Connect the approved custom domain after registration and DNS setup.
-- Configure production canonical/social URLs and publish a sitemap once final URLs are confirmed.
+- Verify the `bit-lab.hr` property in Google Search Console, submit `https://bit-lab.hr/sitemap.xml`, and monitor both language URLs for indexing issues.
 - Complete, review, and approve the new light/dark animated cat GIFs and any bottle illustration replacements before changing current assets.
 
 #### Graphic and content design refinements

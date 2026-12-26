@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://bit-lab.hr/sitemap.xml
