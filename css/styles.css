@@ -150,6 +150,8 @@ h6 {
 }
 
 a { color: inherit; }
+a,
+button { -webkit-tap-highlight-color: transparent; }
 
 a:focus-visible,
 button:focus-visible,
