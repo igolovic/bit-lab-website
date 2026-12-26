@@ -161,7 +161,7 @@ Each page has its own HTML `lang`, translated title and meta description, Open G
 
 ## Chatbot status and future backend
 
-The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The configured business email is shown through the contact action; there is no contact form.
+The chatbot is a frontend demonstration only. Visitors can enter and submit a message; empty messages are rejected, overlapping sends are prevented, and a waiting indicator and error state are available. With `chatbotBackendUrl` empty, the interface displays the visitor's message and an unavailable-state notice. It does not fabricate an assistant response or connect to an AI service. The configured business email is shown as a visible `mailto:` link so visitors can see the recipient before opening their email app; there is no contact form.
 
 A future Python/FastAPI service is not implemented. The current frontend request interface is prepared for a `POST` with JSON `{ "message": "..." }` and expects a JSON response with a string `reply`. Before connecting anything, approve the service contract, configure CORS for the website origin, and store all AI provider credentials on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
 

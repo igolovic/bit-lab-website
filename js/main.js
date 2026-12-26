@@ -37,15 +37,19 @@
   function configureContact() {
     const email = window.BITLAB_CONFIG?.contactEmail?.trim() || "";
     const link = document.getElementById("contact-email");
+    const emailRow = document.getElementById("contact-email-row");
     const unavailable = document.getElementById("contact-unavailable");
-    if (!link || !unavailable) return;
+    if (!link || !emailRow || !unavailable) return;
 
     if (email) {
       link.href = `mailto:${email}`;
-      link.hidden = false;
+      link.textContent = email;
+      emailRow.hidden = false;
       unavailable.hidden = true;
     } else {
-      link.hidden = true;
+      link.removeAttribute("href");
+      link.textContent = "";
+      emailRow.hidden = true;
       unavailable.hidden = false;
     }
   }

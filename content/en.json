@@ -47,7 +47,7 @@
   },
   "about": {
     "title": "Why Work with BIT-LAB?",
-    "introduction": "BIT-LAB has been operating since January 2023, building on professional software development experience dating back to 2009. Over the years, we have gained experience developing and maintaining business applications across different business environments and projects involving organizations such as Siemens Energy GmbH & Co. KG, the Government of Lower Austria (Niederösterreichische Landesregierung), and Wüstenrot stambena štedionica d.d. We apply this experience to developing practical software solutions, improving existing applications, and integrating business systems, always focusing on real business needs.",
+    "introduction": "BIT-LAB has been operating since January 2023, building on professional software development experience dating back to 2009. Over the years, we have gained experience developing and maintaining business applications across different business environments and projects involving organizations such as Siemens Energy GmbH & Co. KG and the Government of Lower Austria (Niederösterreichische Landesregierung). We apply this experience to developing practical software solutions, improving existing applications, and integrating business systems, always focusing on real business needs.",
     "values": [
       "Practical solutions without unnecessary complexity.",
       "Experience with business applications and an understanding of business processes.",
@@ -81,7 +81,7 @@
   "contact": {
     "title": "Contact",
     "description": "Have an idea or a problem that needs solving? Get in touch and let's discuss a possible solution.",
-    "button": "Email BIT-LAB",
+    "emailLabel": "Email address:",
     "unavailable": "The email address has not been configured yet."
   },
   "footer": {

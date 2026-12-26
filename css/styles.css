@@ -347,6 +347,8 @@ html { scroll-padding-top: 6rem; }
 .chat-error { color: var(--color-error); }
 .site-footer { background: var(--color-page); border-top-color: var(--color-border); }
 .footer-content .site-name { color: var(--color-heading); }
+#contact .contact-email-address { color: var(--color-text); overflow-wrap: anywhere; }
+#contact .contact-email-address a { color: var(--color-accent); font-weight: 600; text-underline-offset: 0.2em; }
 .business-information { max-width: 22rem; }
 .business-information h2 { margin: 0 0 0.4rem; color: var(--color-heading); font-size: 1rem; }
 .business-information p { margin-bottom: 0.35rem; color: var(--color-text); font-weight: 600; }
