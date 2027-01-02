@@ -5,8 +5,13 @@ Thumbs.db
 # Dependencies and generated output
 node_modules/
 dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 
 # Local environment and log files
 .env
 .env.*
+!backend/.env.example
 *.log

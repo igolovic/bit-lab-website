@@ -101,6 +101,12 @@ bit-lab-website/
 ├── index.html
 ├── en/
 │   └── index.html
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   └── main.py
+│   ├── .env.example
+│   └── requirements.txt
 ├── content/
 │   ├── hr.json
 │   └── en.json
@@ -124,12 +130,15 @@ bit-lab-website/
 - `js/language.js` — loads the JSON selected by the page's `lang`, applies text and metadata, renders repeated content, updates language-specific image sources, and resolves project-root paths.
 - `js/chatbot.js` — retains the future chat form behavior and backend request interface; the public page currently shows an in-development status and does not expose a chat form.
 - `js/config.js` — public frontend settings. `contactEmail` is set to the approved business address; `chatbotBackendUrl` remains empty.
+- `backend/app/main.py` — a local FastAPI scaffold with `GET /health` and `POST /api/chat`. It calls the OpenAI Responses API using the server-side model setting and secret key; it does not store messages or use a database.
+- `backend/requirements.txt` — Python packages needed to run the local API.
+- `backend/.env.example` — safe example settings. Copy it to `backend/.env` for local work; the real `.env` file is ignored by Git and must never be committed.
 - `images/` — current illustrations and site icons; see the asset list above.
 - `.gitignore` — excludes common OS files, local environment files, logs, and generated dependency/build folders.
 - `robots.txt` — currently permits crawling. No sitemap is listed because production URLs are not configured.
 - `README.md` — the sole authoritative specification and development handbook.
 
-The project uses HTML5, CSS, vanilla JavaScript, and JSON. It has no frontend framework, package manager, build step, database, login, administration panel, or contact form. Google Analytics 4 is installed on both language pages with the Google tag and measurement ID `G-5YFH9G5GQH`; this loads Google's script and sends analytics data. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. Do not add a vector database, retrieval system, or other excluded feature as part of the current frontend.
+The website frontend uses HTML5, CSS, vanilla JavaScript, and JSON. The separate backend uses Python and FastAPI. There is no frontend framework, website build step, database, login, administration panel, or contact form. Google Analytics 4 is installed on both language pages with the Google tag and measurement ID `G-5YFH9G5GQH`; this loads Google's script and sends analytics data. The two HTML files intentionally duplicate a small static page shell; no template engine or build system is needed. The local API is not deployed or connected to the public website yet. Do not add a database or document retrieval system until those are planned and approved.
 
 ## Local development
 
@@ -147,9 +156,38 @@ JSON is loaded with `fetch`, so use a local HTTP server rather than opening an H
 
 Python is only needed for this local static server; it is not part of the website runtime. No dependency installation is required.
 
+## Local API development
+
+The FastAPI backend is separate from the public website and is not connected to the visitor-facing page yet. To run it locally:
+
+1. Create a separate PowerShell window and change to the backend folder:
+
+   ```powershell
+   cd backend
+   ```
+
+2. Create and activate a Python virtual environment, then install the backend packages:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   ```
+
+3. Copy `.env.example` to `.env` and enter your own OpenAI API key in `.env`. Never put a real key in this README, source code, or Git. The default model is `gpt-6-luna`.
+4. Start the API:
+
+   ```powershell
+   python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+   ```
+
+5. Open `http://127.0.0.1:8001/docs` to view the local API documentation. The website server remains separate on port `8000`.
+
+The API accepts `POST /api/chat` with JSON containing `language` (`hr` or `en`) and `message`. It returns JSON with `reply`. `GET /health` reports whether the API process is running. The OpenAI key is never sent to the browser. The current local CORS setting allows only the two localhost website origins; production origins must be configured before deployment. Do not deploy the public chat endpoint until request limits and spending safeguards are in place.
+
 ## Footer release version
 
-The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.04`.
+The footer on both language pages displays the JavaScript-updated copyright year and a release stamp in this format: `© YYYY BIT-LAB · vYYYYMMDD.NN`. The current release stamp is `v20261226.05`.
 
 The copyright year is filled automatically by JavaScript on each page load. The release stamp is static in both footer lines and this README because GitHub Pages publishes the files from `main` without a build step. For every push to `main` or merge into `main`, increment the two-digit suffix once (for example, `.01` to `.02`) and update the date prefix to that deployment date in `YYYYMMDD` format. Include the same updated stamp in both HTML files and this README in the change being deployed. Pushes to feature branches do not increment the public version.
 
@@ -165,11 +203,11 @@ A custom domain is not configured. After the domain is registered and approved, 
 
 Each page has its own HTML `lang`, translated title and meta description, Open Graph title/description and locale, and reciprocal Croatian/English `hreflang` references. JavaScript resolves the alternate URLs against the active site origin and repository root. No production canonical URL or `og:url` is set because the custom domain is not confirmed. There is currently no sitemap; add one only after the final public URLs are known. `robots.txt` currently allows crawling without advertising an unconfigured sitemap.
 
-## Chatbot status and future backend
+## Chatbot status and backend roadmap
 
-The AI assistant is still in development and has no live chat interface. The page shows an availability notice and a link to the contact section so visitors do not enter messages that cannot be answered. No AI service is connected. The configured business email is shown as a visible `mailto:` link so visitors can see the recipient before opening their email app; there is no contact form.
+The AI assistant is still in development and has no live chat interface. The page shows an availability notice and a link to the contact section so visitors do not enter messages that cannot be answered. The local FastAPI scaffold can call the OpenAI API when a server-side key is configured, but it has not been deployed or connected to the website. The configured business email is shown as a visible `mailto:` link so visitors can see the recipient before opening their email app; there is no contact form.
 
-A future Python/FastAPI service is not implemented. The current frontend request interface is prepared for a `POST` with JSON `{ "message": "..." }` and expects a JSON response with a string `reply`. Before connecting anything, approve the service contract, configure CORS for the website origin, and store all AI provider credentials on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
+The existing frontend request interface expects a `POST` with JSON `{ "message": "..." }` and a JSON response with a string `reply`. The local API also requires a `language` value (`hr` or `en`) so it can respond in the page language; update the frontend request when the API is ready to connect. Before public connection, add request limits and spend controls, configure CORS for the confirmed website origin, and store all AI provider credentials only on the server. Never place API keys, passwords, tokens, or other secrets in `config.js`, HTML, JSON, or any other browser-delivered file.
 
 ## Privacy and security
 
@@ -213,6 +251,7 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 ### In progress
 
 - Finish and verify header/footer navigation. The same six links and order are implemented in both headers and footers; complete browser verification in both languages and at desktop/mobile sizes.
+- The FastAPI backend scaffold exists locally with `/health` and `/api/chat`, but it has not been run with a real OpenAI API key, deployed to a host, or connected to the website. Choose between Railway and AWS Lambda with API Gateway, then add rate limits and cost safeguards before making the API public.
 
 ### Pending
 
@@ -234,4 +273,4 @@ Status meanings: **Done** means implemented and verified; **In progress** means 
 
 ### Future
 
-- Build and approve a Python/FastAPI chatbot backend, including its API contract, hosting, CORS, and server-side secret handling.
+- Add controlled PDF uploads and a RAG workflow after access control, storage, customer separation, retention, and deletion rules are agreed. Evaluate PostgreSQL with `pgvector` only when the approved document collection needs semantic search.
